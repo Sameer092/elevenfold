@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-pitch-950 text-chalk font-body antialiased;
+    background-image: theme('backgroundImage.pitch-radial');
+    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  ::selection {
+    @apply bg-lime text-pitch-950;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(198, 255, 63, 0.3) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-pitch-700;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/10 bg-white/[0.04] backdrop-blur-xl;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-display font-semibold
+      transition-all duration-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-primary {
+    @apply btn bg-lime text-pitch-950 shadow-glow hover:bg-lime-soft;
+  }
+  .btn-ghost {
+    @apply btn border border-white/15 text-chalk hover:border-lime/60 hover:text-lime;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1
+      text-xs font-medium text-ash;
+  }
+  .field {
+    @apply w-full rounded-2xl border border-white/10 bg-pitch-900/70 px-4 py-3 text-chalk
+      outline-none transition placeholder:text-ash/60 focus:border-lime/60 focus:ring-2 focus:ring-lime/20;
+  }
+  .section-title {
+    @apply font-display text-xs font-semibold uppercase tracking-[0.28em] text-lime/80;
+  }
+}
